@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- ⚠️ MODIFICAR AQUÍ: Título que aparece en la pestaña del navegador de tu cliente -->
+    <title>Alejandra & Diego - Nuestra Boda</title>
+    
+    <!-- Fuentes elegantes de estilo editorial de alta gama -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Montserrat:wght@200;300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CONFIGURACIÓN DE COLORES Y VARIABLES PREMIUM --- */
+        :root {
+            /* ⚠️ MODIFICAR AQUÍ: Colores base de la invitación (puedes cambiarlos según el evento) */
+            --bg-invitacion: #faf9f6;     /* Fondo marfil suave / Papel fino */
+            --texto-principal: #111215;   /* Negro carbón lujoso */
+            --color-oro: #bfa15f;         /* Oro satinado editorial */
+            --border-fino: 1px solid rgba(191, 161, 95, 0.2);
+            --shadow-premium: 0 30px 60px rgba(17,18,21,0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #f3f2ee; /* Fondo exterior para PC */
+            color: var(--texto-principal);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Contenedor exacto del formato que teníamos (Móvil Premium) */
+        .invitation-card {
+            width: 100%;
+            max-width: 414px; /* Simula el ancho de un smartphone de gala */
+            background-color: var(--bg-invitacion);
+            box-shadow: var(--shadow-premium);
+            border: 8px solid #fff; 
+            outline: 1px solid rgba(17,18,21,0.03);
+            text-align: center;
+            position: relative;
+        }
+
+        /* Marco fino interno característico del formato elegante */
+        .inner-frame {
+            border: 1px solid var(--color-oro);
+            margin: 16px;
+            padding: 48px 24px;
+        }
+
+        /* --- ENCABEZADO EDITORIAL --- */
+        .header-section span {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--color-oro);
+            display: block;
+            margin-bottom: 24px;
+            font-weight: 500;
+        }
+
+        .header-section h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.2rem;
+            font-weight: 300;
+            line-height: 1.1;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header-section h1 i {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--color-oro);
+            display: block;
+            font-size: 2.6rem;
+            margin: 8px 0;
+        }
+
+        /* --- CONTENEDOR DE LA FOTO CON DEGRADADO --- */
+        .foto-anfitriones-wrap {
+            width: 100%;
+            margin: 40px 0;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .foto-anfitriones {
+            width: 100%;
+            max-width: 300px;
+            height: 400px;
+            object-fit: cover;
+            filter: sepia(10%) contrast(102%); 
+            
+            /* Máscara de desvanecimiento hacia el fondo marfil */
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+        }
+
+        .fecha-boda {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 16px;
+            padding: 12px 0;
+            border-top: var(--border-fino);
+            border-bottom: var(--border-fino);
+        }
+
+        /* --- CONTADOR REGRESIVO --- */
+        .countdown-container {
+            margin: 48px 0;
+        }
+
+        .countdown-container h3 {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--color-oro);
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+
+        .timer {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .time-block {
+            min-width: 55px;
+        }
+
+        .time-block .num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 300;
+            display: block;
+            line-height: 1;
+            margin-bottom: 6px;
+        }
+
+        .time-block .label {
+            font-size: 0.6rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--color-text-secundario);
+        }
+
+        /* --- SECCIONES DE UBICACIÓN --- */
+        .grid-ubicaciones {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px; /* Separación elegante entre los bloques */
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            font-weight: 300;
+            color: #5c626e;
+            margin-bottom: 20px;
+        }
+
+        /* --- BOTONES PREMIUM RECTOS --- */
+        .btn-invitacion {
+            display: inline-block;
+            width: 100%;
+            padding: 16px;
+            border: 1px solid var(--texto-principal);
+            background: transparent;
+            color: var(--texto-principal);
+            text-decoration: none;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            margin-bottom: 14px;
+            cursor: pointer;
+            box-sizing: border-box;
+            border-radius: 0px; /* Asegura el formato de bordes rectos */
+        }
+
+        .btn-invitacion:hover {
+            background-color: var(--texto-principal);
+            color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .btn-whatsapp {
+            border: 1px solid var(--color-oro);
+            color: var(--color-oro);
+        }
+
+        .btn-whatsapp:hover {
+            background-color: var(--color-oro);
+            color: #fff;
+        }
+
+        .footer-quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            color: var(--color-oro);
+            margin-top: 64px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TARJETA CONTENEDORA INTERACTIVA (MÓVIL) -->
+    <div class="invitation-card">
+        <div class="inner-frame">
+            
+            <!-- SECCIÓN 1: ENCABEZADO -->
+            <div class="header-section">
+                <!-- ⚠️ MODIFICAR AQUÍ: Tipo de evento ("Nuestra Boda" / "Mis XV Años") -->
+                <span>Nuestra Boda</span>
+                
+                <!-- ⚠️ MODIFICAR AQUÍ: Nombres de los novios o festejada -->
+                <h1>Alejandra<br><i>&</i><br>Diego</h1>
+                
+                <!-- FOTO DESVANECIDA DE POSTIMAGES -->
+                <div class="foto-anfitriones-wrap">
+                    <!-- ⚠️ MODIFICAR AQUÍ: Pega el "Enlace directo" de tu foto subida a Postimages (Debe terminar en .jpg o .png) -->
+                    <img src="https://i.postimg.cc/13FHG1md/descarga.jpg" alt="Anfitriones" class="foto-anfitriones">
+                </div>
+
+                <!-- ⚠️ MODIFICAR AQUÍ: Fecha formal del evento en texto -->
+                <div class="fecha-boda">08 . Diciembre . 2028</div>
+            </div>
+
+
+            <!-- SECCIÓN 2: CONTADOR REGRESIVO INTERACTIVO -->
+            <div class="countdown-container">
+                <!-- ⚠️ MODIFICAR AQUÍ: Título opcional arriba del reloj -->
+                <h3>Cada segundo cuenta</h3>
+                <div class="timer">
+                    <div class="time-block"><span class="num" id="days">00</span><span class="label">Días</span></div>
+                    <div class="time-block"><span class="num" id="hours">00</span><span class="label">Horas</span></div>
+                    <div class="time-block"><span class="num" id="mins">00</span><span class="label">Min</span></div>
+                    <div class="time-block"><span class="num" id="secs">00</span><span class="label">Seg</span></div>
+                </div>
+            </div>
+
+
+            <!-- SECCIÓN 3: UBICACIONES (DIVIDIDAS EN RELIGIOSA Y SALÓN) -->
+            <div class="grid-ubicaciones">
+                
+                <!-- ⛪ APARTADO DE LA CEREMONIA RELIGIOSA -->
+                <div>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Título o tipo de ceremonia -->
+                    <h2 class="section-title">Ceremonia Religiosa</h2>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Nombre del Templo/Iglesia, dirección y hora -->
+                    <p class="section-desc">
+                        <strong>Parroquia de Santa María</strong><br>
+                        Av. de la Fe #102, Colonia Centro<br>
+                        Horario: 17:00 Hrs
+                    </p>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Enlace directo de Google Maps de la IGLESIA -->
+                    <a href="https://maps.google.com" target="_blank" class="btn-invitacion">Ver Mapa de la Iglesia</a>
+                </div>
+
+                <!-- 🥂 APARTADO DEL SALÓN / RECEPCIÓN -->
+                <div>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Título de la recepción -->
+                    <h2 class="section-title">Recepción</h2>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Nombre del Salón/Hacienda, dirección y hora -->
+                    <p class="section-desc">
+                        <strong>Hacienda de Gala</strong><br>
+                        Av. de los Viñedos #405, Valle de Amore<br>
+                        Horario: 19:00 Hrs
+                    </p>
+                    <!-- ⚠️ MODIFICAR AQUÍ: Enlace directo de Google Maps del SALÓN -->
+                    <a href="https://maps.google.com" target="_blank" class="btn-invitacion">Ver Mapa del Salón</a>
+                </div>
+
+            </div>
+
+
+            <!-- SECCIÓN 4: CONFIRMACIÓN VÍA WHATSAPP -->
+            <div style="margin-top: 48px;">
+                <h2 class="section-title">Confirmación</h2>
+                <!-- ⚠️ MODIFICAR AQUÍ: Texto aclaratorio o fecha límite -->
+                <p class="section-desc">Agradecemos confirmar tu asistencia antes del 15 de Noviembre para asegurar tu lugar en nuestra mesa.</p>
+                
+                <!-- ⚠️ MODIFICAR AQUÍ: 
+                     1. Cambia '521234567890' por tu número de teléfono real (con código de país, sin espacios ni signos +).
+                     2. Cambia el texto después de '?text=' por el mensaje predeterminado que quieres recibir. 
+                -->
+                <a href="https://wa.me/521234567890?text=Hola!%20Confirmo%20mi%20asistencia%20a%20la%20boda%20de%20Alejandra%20y%20Diego." target="_blank" class="btn-invitacion btn-whatsapp">Confirmar Asistencia</a>
+            </div>
+
+
+            <!-- SECCIÓN 5: DEDICATORIA / FRASE FINAL -->
+            <!-- ⚠️ MODIFICAR AQUÍ: Pensamiento, versículo o frase favorita de tus clientes -->
+            <p class="footer-quote">"El amor no consiste en mirarse el uno al otro, sino en mirar juntos en la misma dirección."</p>
+
+        </div>
+    </div>
+
+    <!-- SCRIPT DEL CONTADOR EN TIEMPO REAL -->
+    <script>
+        // ⚠️ MODIFICAR AQUÍ: Pon la fecha exacta del evento en este orden: (Año, Mes, Día, Hora, Minutos, Segundos)
+        // RECUERDA: Los meses en JavaScript van del 0 al 11 (Enero = 0, Noviembre = 10, Diciembre = 11).
+        // (Configurado actualmente para el: 8 de Diciembre de 2028 a las 17:00 hs)
+        const fechaEvento = new Date(2028, 11, 8, 17, 0, 0).getTime();
+
+        const updateTimer = setInterval(function() {
+            const ahora = new Date().getTime();
+            const diferencia = fechaEvento - ahora;
+
+            const dias = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferencia % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferencia % (1000 * 60 * 60)) / (1000 * 60));
+            const segundos = Math.floor((diferencia % (1000 * 60)) / 1000);
+
+            if (diferencia > 0) {
+                document.getElementById("days").innerText = dias < 10 ? "0" + dias : dias;
+                document.getElementById("hours").innerText = horas < 10 ? "0" + horas : horas;
+                document.getElementById("mins").innerText = minutos < 10 ? "0" + minutos : minutos; // Variable validada correctamente
+                document.getElementById("secs").innerText = segundos < 10 ? "0" + segundos : segundos;
+            } else {
+                clearInterval(updateTimer);
+                document.querySelector(".countdown-container h3").innerText = "¡Llegó el gran día!";
+                document.getElementById("days").innerText = "00";
+                document.getElementById("hours").innerText = "00";
+                document.getElementById("mins").innerText = "00";
+                document.getElementById("secs").innerText = "00";
+            }
+        }, 1000);
+    </script>
+
+</body>
+</html>
