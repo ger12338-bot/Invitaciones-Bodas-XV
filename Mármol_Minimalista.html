@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boda Minimalista - Sofía & Mateo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&family=Montserrat:wght@200;300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-tarjeta: #ffffff;
+            --texto-p: #2c3e50;
+            --acento: #7f8c8d; /* Gris piedra refinado */
+            --border-fino: 1px solid #e2e8f0;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Montserrat', sans-serif; }
+        body { background-color: #f1f5f9; display: flex; justify-content: center; min-height: 100vh; padding: 24px 12px; }
+        .invitation-container {
+            width: 100%; max-width: 400px; background-color: var(--bg-tarjeta);
+            padding: 50px 24px; text-align: center; box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+            /* Simula textura sutil de fondo */
+            background-image: radial-gradient(rgba(0,0,0,0.01) 1px, transparent 0); background-size: 24px 24px;
+        }
+        .tag { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 6px; color: var(--acento); margin-bottom: 24px; display: block; }
+        .nombres { font-family: 'Montserrat', sans-serif; font-weight: 200; font-size: 2.2rem; letter-spacing: 2px; text-transform: uppercase; color: #1e293b; }
+        .nombres span { font-family: 'Allura', cursive; text-transform: none; font-size: 3rem; display: block; color: var(--acento); margin: -10px 0; }
+        
+        /* FOTO EN ROMBO EDITORIAL */
+        .foto-rombo-wrap { width: 220px; height: 220px; margin: 48px auto; overflow: hidden; transform: rotate(-45deg); border: 1px solid var(--acento); padding: 8px; background: #fff; }
+        .foto-rombo { width: 100%; height: 100%; object-fit: cover; transform: rotate(45deg) scale(1.4); }
+        
+        .fecha { font-size: 1rem; font-weight: 300; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 40px; padding-bottom: 12px; border-bottom: var(--border-fino); }
+        .contador-flex { display: flex; justify-content: center; gap: 24px; margin-bottom: 48px; }
+        .num { font-size: 1.8rem; font-weight: 300; color: #1e293b; display: block; }
+        .lbl { font-size: 0.55rem; text-transform: uppercase; color: var(--acento); letter-spacing: 1px; }
+        .bloque-info { border: var(--border-fino); padding: 24px; margin-bottom: 24px; text-align: center; }
+        .title-sub { font-size: 1rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 8px; font-weight: 400; }
+        .desc-sub { font-size: 0.85rem; color: #64748b; line-height: 1.6; margin-bottom: 16px; font-weight: 300; }
+        .btn-stone { display: block; width: 100%; padding: 12px; border: 1px solid #1e293b; color: #1e293b; text-decoration: none; font-size: 0.7rem; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; }
+        .btn-stone:hover { background: #1e293b; color: #fff; }
+        .btn-stone.wa { background: #1e293b; color: #fff; margin-top: 32px; }
+    </style>
+</head>
+<body>
+    <div class="invitation-container">
+        <span class="tag">Nuestra Unión</span>
+        <h1 class="nombres">Sofía <span>y</span> Mateo</h1>
+        <div class="foto-rombo-wrap">
+            <!-- ⚠️ MODIFICAR AQUÍ: Enlace directo de Postimages -->
+            <img src="https://i.postimg.cc/13FHG1md/descarga.jpg" alt="Novios" class="foto-rombo">
+        </div>
+        <div class="fecha">24 . Abril . 2027</div>
+        <div class="contador-flex">
+            <div><span class="num" id="d1">00</span><span class="lbl">Días</span></div>
+            <div><span class="num" id="h1">00</span><span class="lbl">Hrs</span></div>
+            <div><span class="num" id="m1">00</span><span class="lbl">Min</span></div>
+            <div><span class="num" id="s1">00</span><span class="lbl">Seg</span></div>
+        </div>
+        <div>
+            <div class="bloque-info">
+                <h2 class="title-sub">Ceremonia Religiosa</h2>
+                <p class="desc-sub"><strong>Santuario de la Cruz</strong><br>Av. del Pensamiento #12, Centro<br>16:00 Hrs</p>
+                <!-- ⚠️ MODIFICAR AQUÍ: Link Google Maps -->
+                <a href="https://maps.google.com" target="_blank" class="btn-stone">Ver Mapa Iglesia</a>
+            </div>
+            <div class="bloque-info">
+                <h2 class="title-sub">Recepción</h2>
+                <p class="desc-sub"><strong>Terraza Cristal</strong><br>Valle de la Luna Km 4<br>18:30 Hrs</p>
+                <!-- ⚠️ MODIFICAR AQUÍ: Link Google Maps -->
+                <a href="https://maps.google.com" target="_blank" class="btn-stone">Ver Mapa Salón</a>
+            </div>
+        </div>
+        <!-- ⚠️ MODIFICAR AQUÍ: Celular y texto -->
+        <a href="https://wa.me/521234567890?text=Confirmo%20asistencia" target="_blank" class="btn-stone wa">Confirmar Asistencia</a>
+    </div>
+    <script>
+        const f1 = new Date(2027, 3, 24, 16, 0, 0).getTime();
+        setInterval(function() {
+            const diff = f1 - new Date().getTime();
+            document.getElementById("d1").innerText = Math.floor(diff / (1000*60*60*24));
+            document.getElementById("h1").innerText = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            document.getElementById("m1").innerText = Math.floor((diff % (1000*60*60)) / (1000*60));
+            document.getElementById("s1").innerText = Math.floor((diff % (1000*60)) / 1000);
+        }, 1000);
+    </script>
+</body>
+</html>
